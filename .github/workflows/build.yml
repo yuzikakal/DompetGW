@@ -47,15 +47,15 @@ jobs:
       - name: Package Windows MSI via jpackage
         shell: pwsh
         run: |
-          jpackage --type msi \`
-            --name DompetGW \`
-            --app-version 1.0.0 \`
-            --input target/lib \`
-            --main-jar DompetGW-1.0-SNAPSHOT.jar \`
-            --main-class dompetgw.MainFrame \`
-            --win-dir-chooser \`
-            --win-menu \`
-            --win-shortcut \`
+          jpackage --type msi `
+            --name DompetGW `
+            --app-version 1.0.0 `
+            --input target/lib `
+            --main-jar DompetGW-1.0-SNAPSHOT.jar `
+            --main-class dompetgw.MainFrame `
+            --win-dir-chooser `
+            --win-menu `
+            --win-shortcut `
             --dest installer
 
       - name: Upload Windows MSI Artifact
