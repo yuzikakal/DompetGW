@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 6.21.5  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reportKategori" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6fe7d313-4a12-4177-9d06-fc09515c9ce7">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.sql.tables">
+		<![CDATA[YERvbXBldEdXYC5rYXRlZ29yaSBBUyAsOTEsMTEwLDFmNjg2Nzc2LWQxODktNGU5MC05MWEwLWI5
+NjhlODc0Nzc4ZDs=]]>
+	</property>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataDompetGW"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Arial" fontSize="26" isBold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT id_kategori,
+	nama_kategori,
+	tipe
+FROM `DompetGW`.kategori]]>
+	</queryString>
+	<field name="id_kategori" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="id_kategori"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_kategori"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="kategori"/>
+	</field>
+	<field name="nama_kategori" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nama_kategori"/>
+		<property name="com.jaspersoft.studio.field.label" value="nama_kategori"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="kategori"/>
+	</field>
+	<field name="tipe" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipe"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipe"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="kategori"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="70" splitType="Stretch">
+			<image>
+				<reportElement x="-20" y="0" width="595" height="64" uuid="af9a36a0-dada-4e76-a7b9-51d7b606125c"/>
+				<imageExpression><![CDATA["wood.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement style="Title" x="0" y="5" width="263" height="33" uuid="b90aeb60-f3d4-4e5e-b501-8be0fb94abd8"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Laporan Data Kategori]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="SubTitle" x="63" y="39" width="200" height="22" forecolor="#FFFFFF" uuid="3295a864-5277-4781-b138-f3c25a5ef0c7"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[DompetGW App]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="36" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="35" width="555" height="1" uuid="8ae77acd-dfb4-4342-9486-e026d4d2e4dd"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="0" y="19" width="185" height="15" uuid="cc859111-8900-451b-be33-cd7fedc1e358">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2027cb77-cb18-4d0b-9eec-294efb15d950"/>
+				</reportElement>
+				<text><![CDATA[id_kategori]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="185" y="19" width="185" height="15" uuid="0f6b6cc6-6718-4388-a839-d0b04868c140">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="82d84743-d831-46f3-abef-d9947b691817"/>
+				</reportElement>
+				<text><![CDATA[nama_kategori]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="370" y="19" width="185" height="15" uuid="2f72c68e-c7b7-478c-b4f8-663950bbb877">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0043b7d7-f342-45d3-9105-04bbc53c2382"/>
+				</reportElement>
+				<text><![CDATA[tipe]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="15" width="555" height="1" uuid="923f247b-0597-4727-9b08-5a7f73bfad36"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement style="Detail" x="0" y="0" width="185" height="15" uuid="a67473c0-96e4-4f21-b5e0-b6924a515ae6">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2027cb77-cb18-4d0b-9eec-294efb15d950"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{id_kategori}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="185" y="0" width="185" height="15" uuid="76fd2004-99d8-472d-8114-9031cd8bd1bc">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="82d84743-d831-46f3-abef-d9947b691817"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{nama_kategori}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="370" y="0" width="185" height="15" uuid="b5088876-dc38-48d1-b856-787c3bc3bfda">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0043b7d7-f342-45d3-9105-04bbc53c2382"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{tipe}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="3" width="555" height="1" uuid="a98e05fa-bc7f-464a-95d0-81d00b2b5d50"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement style="Column header" x="433" y="0" width="80" height="20" uuid="7ba96f87-826d-484b-8dda-8d97d4e31d9b"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="Column header" x="513" y="0" width="40" height="20" uuid="294992ed-5648-4269-94bf-d22e4ef89e3b"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement style="Column header" x="0" y="0" width="197" height="20" uuid="14cac7f9-c777-4c63-9f69-d7d4930c0f87"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>
