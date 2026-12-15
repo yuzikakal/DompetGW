@@ -1,0 +1,131 @@
+name: Build DompetGW (Windows & Linux)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows Installer (.msi)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 27
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '27'
+          cache: 'maven'
+
+      - name: Build JAR & Copy Dependencies
+        run: mvn -B package
+
+      - name: Prepare jpackage Input Directory
+        shell: pwsh
+        run: |
+          Copy-Item "target/DompetGW-1.0-SNAPSHOT.jar" -Destination "target/lib/"
+          New-Item -ItemType Directory -Force -Path "target/lib/Laporan" | Out-Null
+          Copy-Item "src/main/java/Laporan/report*.jrxml" -Destination "target/lib/Laporan/"
+          Copy-Item "src/main/java/Laporan/*.jpg" -Destination "target/lib/Laporan/"
+
+      - name: Ensure WiX Toolset is Available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue) -and -not (Get-Command wix.exe -ErrorAction SilentlyContinue)) {
+            choco install wixtoolset -y
+          }
+
+      - name: Package Windows MSI via jpackage
+        shell: pwsh
+        run: |
+          jpackage --type msi \`
+            --name DompetGW \`
+            --app-version 1.0.0 \`
+            --input target/lib \`
+            --main-jar DompetGW-1.0-SNAPSHOT.jar \`
+            --main-class dompetgw.MainFrame \`
+            --win-dir-chooser \`
+            --win-menu \`
+            --win-shortcut \`
+            --dest installer
+
+      - name: Upload Windows MSI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DompetGW-Windows-MSI
+          path: installer/*.msi
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux App-Image (.tar.gz)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 27
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '27'
+          cache: 'maven'
+
+      - name: Build JAR & Copy Dependencies
+        run: mvn -B package
+
+      - name: Prepare jpackage Input Directory
+        run: |
+          cp target/DompetGW-1.0-SNAPSHOT.jar target/lib/
+          mkdir -p target/lib/Laporan
+          cp src/main/java/Laporan/report*.jrxml target/lib/Laporan/
+          cp src/main/java/Laporan/*.jpg target/lib/Laporan/
+
+      - name: Package Linux App-Image via jpackage
+        run: |
+          jpackage --type app-image \
+            --name DompetGW \
+            --app-version 1.0.0 \
+            --input target/lib \
+            --main-jar DompetGW-1.0-SNAPSHOT.jar \
+            --main-class dompetgw.MainFrame \
+            --dest installer
+
+      - name: Archive App-Image to tar.gz
+        run: |
+          cd installer
+          tar -czvf ../DompetGW-Linux-x64.tar.gz DompetGW
+
+      - name: Upload Linux tar.gz Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DompetGW-Linux-AppImage
+          path: DompetGW-Linux-x64.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [ build-windows, build-linux ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create Release and Attach Binaries
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/DompetGW-Windows-MSI/*.msi
+            artifacts/DompetGW-Linux-AppImage/*.tar.gz
