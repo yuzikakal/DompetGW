@@ -65,6 +65,30 @@ jobs:
           path: installer/*.msi
           if-no-files-found: error
 
+      - name: Build Windows Portable (app-image)
+        shell: pwsh
+        run: |
+          jpackage --type app-image `
+            --name DompetGW `
+            --app-version 1.0.0 `
+            --input target/lib `
+            --main-jar DompetGW-1.0-SNAPSHOT.jar `
+            --main-class dompetgw.MainFrame `
+            --dest dist-portable
+
+      - name: Zip Windows Portable
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist-portable\DompetGW\* -DestinationPath DompetGW-Windows-Portable.zip
+
+      - name: Upload Windows Portable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DompetGW-Windows-Portable
+          path: DompetGW-Windows-Portable.zip
+          if-no-files-found: error
+          
+
   build-linux:
     name: Build Linux App-Image (.tar.gz)
     runs-on: ubuntu-latest
